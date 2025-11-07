@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App - CodingWallahSir</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2b40ff, #07121a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .container img {
+      width: 100px;
+      height: auto;
+      filter: drop-shadow(10px 10px 10px black);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-weight: normal;
+      margin-bottom: 1.5rem;
+      color: #ddd;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    .searchInput {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .searchInput input {
+      padding: 0.6rem 1rem;
+      border-radius: 20px;
+      border: none;
+      font-size: 1rem;
+      width: 70%;
+      max-width: 300px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .searchInput input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    }
+
+    .searchInput button {
+      background-color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+      cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .searchInput button:hover {
+      background-color: #4459ff;
+      color: white;
+    }
+
+    #dateDisplay {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #bbb;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .searchInput input {
+        width: 100%;
+      }
+
+      .searchInput {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="Images/weather-logo.png" alt="Weather Logo">
+    <h1>Welcome to the Weather Web App</h1>
+    <h3>Explain & Made by Pratik</h3>
+
+    <h2>Technologies Used:</h2>
+    <p>HTML, CSS, JS, Java, Servlet, JSP, OpenWeather API</p>
+
+    <form action="myServelt" method="post" class="searchInput">
+      <input type="text" placeholder="Enter City Name" id="searchInput" name="city"/>
+      <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+    <div id="dateDisplay"></div>
+  </div>
+
+  <script>
+    // Display current date
+    const dateEl = document.getElementById('dateDisplay');
+    const today = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateEl.innerText = today.toLocaleDateString('en-US', options);
+  </script>
+</body>
+</html>
